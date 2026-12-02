@@ -8,7 +8,7 @@
     "@hookform/resolvers": "^7.0.5",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@supabase/supabase-js": "^2.119.0",
-    "expo": "~58.0.23",
+    "expo": "^52.0.49",
     "expo-constants": "~58.0.15",
     "expo-device": "~58.0.5",
     "expo-font": "~58.0.11",
