@@ -18,6 +18,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import Header from "../components/Header";
 import { useUser } from "../context/UserInfoContext";
+import * as storage from "../lib/storage";
+import { STORAGE_KEYS } from "../lib/storage";
 import {
   RegistrationForm,
   RegistrationFormInput,
@@ -60,7 +62,11 @@ export default function SignUp() {
     mode: "onBlur",
   });
 
-  const onSubmit = (data: RegistrationForm) => {
+  const onSubmit = async (data: RegistrationForm) => {
+    await storage.set(STORAGE_KEYS.PROFILE, {
+      username: data.userName,
+      password: data.passWord,
+    });
     setEmail(data.email);
     setPhone(data.phoneNumber);
     setRegisterdAccountEmail(data.email);
@@ -89,7 +95,7 @@ export default function SignUp() {
   };
   return (
     <SafeAreaView style={styles.container}>
-      <Header pageTitle="Sign-Up" />
+      <Header pageTitle="Tally" />
       <ScrollView>
         <View style={styles.textInputs}>
           <View>

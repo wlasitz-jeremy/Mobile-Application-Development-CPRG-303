@@ -19,7 +19,7 @@ export default function Index() {
           style={styles.button}
           onPress={() => router.replace("/cardCounter")}
         >
-          <Text style={styles.buttontext}>Use with out account</Text>
+          <Text style={styles.buttontext}>Use without account</Text>
         </Pressable>
         <Pressable
           style={styles.button}
@@ -28,10 +28,10 @@ export default function Index() {
           <Text style={styles.buttontext}>Sign-up</Text>
         </Pressable>
         <Pressable
-          style={styles.button}
+          style={styles.signinButton}
           onPress={() => router.replace("/Sign-In")}
         >
-          <Text style={styles.buttontext}>Sign-In</Text>
+          <Text style={styles.signinbuttontext}>Sign-In</Text>
         </Pressable>
       </View>
     </View>
@@ -47,25 +47,37 @@ const styles = StyleSheet.create({
     justifyContent: "space-evenly",
     padding: 20,
   },
-  buttonBar: {
+  signinButton: {
     flexDirection: "row",
     justifyContent: "center",
-    alignItems: "center",
+    alignSelf: "center",
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    width: 200,
     gap: 8,
-    padding: 8,
     borderRadius: 24,
     backgroundColor: "#e8e8e8",
   },
+  signinbuttontext: {
+    fontFamily: "Bitcount",
+    fontSize: 20,
+    color: "black",
+  },
   button: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignSelf: "center",
     paddingVertical: 12,
     paddingHorizontal: 20,
-    borderRadius: 18,
-    backgroundColor: "#fff",
+    width: 200,
+    gap: 8,
+    borderRadius: 24,
+    backgroundColor: "#3A3A3A",
   },
   buttontext: {
     fontFamily: "Bitcount",
     fontSize: 20,
-    color: "black",
+    color: "#FFF6F6",
   },
   titlecontainer: {
     alignItems: "center",

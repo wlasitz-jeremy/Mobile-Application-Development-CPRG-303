@@ -7,6 +7,7 @@
     "@expo-google-fonts/bitcount-prop-single": "^0.4.1",
     "@expo/ui": "~58.0.30",
     "@hookform/resolvers": "^7.0.10",
+    "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/datetimepicker": "9.2.1",
     "expo": "~58.1.0",
     "expo-checkbox": "~58.0.2",

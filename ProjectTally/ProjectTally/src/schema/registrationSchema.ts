@@ -25,12 +25,12 @@ export const registrationSchema = z.object({
       if (date === null) return true;
       const today = new Date();
       const birthayCutOff = new Date(
-        today.getFullYear() - 21,
+        today.getFullYear() - 18,
         today.getMonth(),
         today.getDate(),
       );
       return date <= birthayCutOff;
-    }, "Must be at least 21 years old"),
+    }, "Must be at least 18 years old"),
 });
 
 export type RegistrationFormInput = z.input<typeof registrationSchema>;

@@ -11,12 +11,13 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import * as storage from "../lib/storage";
+import { STORAGE_KEYS } from "../lib/storage";
 
 export default function SignIn() {
   const router = useRouter();
   const [checkedRememberMe, setCheckedRememberMe] = useState(false);
-  const { accountUserName, setAccountUserName, registerdAccountPassword } =
-    useUser();
+  const { setAccountUserName } = useUser();
   const {
     control,
     handleSubmit,
@@ -29,12 +30,20 @@ export default function SignIn() {
     },
     mode: "onBlur",
   });
-  const onSubmit = (data: AuthenticationForm) => {
+  const onSubmit = async (data: AuthenticationForm) => {
+    const savedInfo = await storage.get<{ username: string; password: string }>(
+      STORAGE_KEYS.PROFILE,
+    );
+    if (!savedInfo) {
+      Alert.alert("Account does not exist. Please sign up.");
+      return;
+    }
+
     if (
-      data.userName === accountUserName &&
-      data.passWord === registerdAccountPassword
+      data.userName === savedInfo.username &&
+      data.passWord === savedInfo.password
     ) {
-      setAccountUserName(data.userName);
+      setAccountUserName(savedInfo.username);
       router.replace("/cardCounter");
     } else {
       Alert.alert("Login failed", "Username or password is incorrect.");
@@ -42,7 +51,7 @@ export default function SignIn() {
   };
   return (
     <View style={styles.container}>
-      <Header pageTitle="Log In" />
+      <Header pageTitle="Tally" />
       <View>
         <Controller
           control={control}

@@ -7,9 +7,7 @@ const tabs = [
   { label: "Mental\nTrainer", path: "/mentalTrainer" },
 ] as const;
 
-// Footer component for the ProjectTally app with tabs for Counter, Count Trainer, and Mental Trainer
 export default function Footer() {
-  // Initialize the router and pathname hook to navigate between screens and display the current screen's tab as active via styling
   const router = useRouter();
   const pathname = usePathname();
 
@@ -23,7 +21,6 @@ export default function Footer() {
             accessibilityRole="button"
             accessibilityState={{ selected: isCurrent }}
             onPress={() => {
-              // Replacing a screen with itself would reset its count/score, so skip it.
               if (!isCurrent) router.replace(tab.path);
             }}
             style={({ pressed }) => [
@@ -43,17 +40,14 @@ export default function Footer() {
 }
 
 const styles = StyleSheet.create({
-  // button:active { transform: scale(0.95) } from styles.css
   pressed: {
     transform: [{ scale: 0.95 }],
   },
-  // .nav
   nav: {
     flexDirection: "row",
     gap: 10,
     width: "100%",
   },
-  // .nav a
   tab: {
     flex: 1,
     height: 55,
@@ -63,7 +57,6 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     backgroundColor: "#fbf5f3",
   },
-  // .nav a.current
   currentTab: {
     backgroundColor: "#3d3d3d",
   },
